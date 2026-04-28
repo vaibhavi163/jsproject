@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Money Manager</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+        .income { color: green; }
+        .expense { color: red; }
+    </style>
+</head>
+<body>
+
+<h2>Money Manager</h2>
+
+<h3>Balance: ₹ <span id="balance">0</span></h3>
+
+<input type="text" id="desc" placeholder="Description"><br>
+<input type="number" id="amount" placeholder="Amount"><br>
+
+<select id="type">
+    <option value="income">Income</option>
+    <option value="expense">Expense</option>
+</select><br>
+
+<button onclick="addTransaction()">Add</button>
+
+<h3>Transactions</h3>
+<ul id="list"></ul>
+
+<script>
+
+let balance = 0;
+
+function addTransaction() {
+    let desc = document.getElementById("desc").value;
+    let amount = parseFloat(document.getElementById("amount").value);
+    let type = document.getElementById("type").value;
+
+    if (desc === "" || isNaN(amount)) {
+        alert("Please enter valid data");
+        return;
+    }
+
+    let list = document.getElementById("list");
+    let li = document.createElement("li");
+
+    if (type === "income") {
+        balance += amount;
+        li.classList.add("income");
+        li.innerText = desc + " +₹" + amount;
+    } else {
+        balance -= amount;
+        li.classList.add("expense");
+        li.innerText = desc + " -₹" + amount;
+    }
+
+    list.appendChild(li);
+    document.getElementById("balance").innerText = balance;
+
+    // clear input
+    document.getElementById("desc").value = "";
+    document.getElementById("amount").value = "";
+}
+
+</script>
+
+</body>
+</html>

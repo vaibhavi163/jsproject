@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz App</title>
+</head>
+<body>
+
+    <h2 id="question">Question here</h2>
+
+    <div id="answers">
+        <button onclick="checkAnswer(0)" id="btn0"></button><br><br>
+        <button onclick="checkAnswer(1)" id="btn1"></button><br><br>
+        <button onclick="checkAnswer(2)" id="btn2"></button><br><br>
+        <button onclick="checkAnswer(3)" id="btn3"></button>
+    </div>
+
+    <br>
+    <button onclick="nextQuestion()">Next</button>
+
+    <h3 id="score"></h3>
+
+<script>
+
+const quiz = [
+    {
+        question: "What is JavaScript?",
+        options: ["Programming Language", "Database", "Browser", "Server"],
+        answer: 0
+    },
+    {
+        question: "Which keyword is used for variable?",
+        options: ["var", "int", "string", "float"],
+        answer: 0
+    },
+    {
+        question: "Which symbol is used for comments?",
+        options: ["//", "##", "**", "!!"],
+        answer: 0
+    }
+];
+
+let currentQ = 0;
+let score = 0;
+
+function loadQuestion() {
+    document.getElementById("question").innerText = quiz[currentQ].question;
+
+    for (let i = 0; i < 4; i++) {
+        document.getElementById("btn" + i).innerText = quiz[currentQ].options[i];
+    }
+}
+
+function checkAnswer(option) {
+    if (option === quiz[currentQ].answer) {
+        score++;
+    }
+}
+
+function nextQuestion() {
+    currentQ++;
+
+    if (currentQ < quiz.length) {
+        loadQuestion();
+    } else {
+        document.getElementById("question").innerText = "Quiz Finished!";
+        document.getElementById("answers").style.display = "none";
+        document.getElementById("score").innerText = "Your Score: " + score;
+    }
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
